@@ -52,7 +52,7 @@ a{color:inherit}
     <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 1 24 11 13 21 2 11z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="13" cy="9.5" r="2.4" fill="#fff"/><path d="M13 21v12M8 25h3M8 28h3" stroke="#fff" stroke-width="2.4"/></svg>
     Inner Solution Locksmith
   </a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#shop">Packages</a><a href="#faq">FAQ</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#shop">Packages</a><a href="#faq">FAQ</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a></nav>
   <a class="btn call" href="tel:+18575260748">Call or text 857-526-0748</a>
 </div></header>
 
@@ -128,6 +128,37 @@ a{color:inherit}
   </div>
   <div class="soon"><b>Coming soon:</b> car keys and expanded commercial services. A storefront is on the way too. For now we're fully mobile, so we come to you.</div>
 </div></section>
+
+<style>
+.say{background:var(--deep);color:#fff}
+.say .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.say .head p{margin:0;opacity:.9}
+.say .arrows{display:flex;gap:10px}
+.say .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font:700 22px/1 Poppins,sans-serif;cursor:pointer}
+.say .arrows button:hover{background:#fff;color:var(--blue)}
+.say .arrows button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;margin:0;list-style:none;scrollbar-width:thin;scrollbar-color:var(--brass) transparent}
+.track:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:12px}
+.track li{flex:0 0 min(400px,86%);scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--brass);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;color:var(--ink)}
+.stars{color:var(--brass);font-size:22px;letter-spacing:3px;line-height:1}
+.track blockquote{margin:0;font-size:16px;flex:1}
+.track figcaption{font-weight:700;color:var(--blue)}
+.track figcaption span{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.track figure{margin:0;display:flex;flex-direction:column;gap:14px;height:100%}
+@media(max-width:760px){.track{align-items:flex-start}}
+</style>
+<section class="band say" id="testimonials"><div class="wrap">
+  <div class="head">
+    <div><h2>What our customers say</h2><p>Real reviews from neighbors we've helped. Swipe or use the arrows to read more.</p></div>
+    <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous review">&lsaquo;</button><button type="button" data-dir="1" aria-label="Next review">&rsaquo;</button></div>
+  </div>
+  <ul class="track" tabindex="0" aria-label="Customer reviews, scroll sideways">
+    <li><figure><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"This is an excellent service provider looking to expand into Worcester County and Northern CT from the Springfield area. Romello, the owner, was prompt, professional and precise. He performed the necessary service and provided other ideas about home security. He and his girlfriend even gave me a thoughtful thank you gift after learning that my husband had recently passed. I highly recommend this locksmith and trust him to recommend other services as well."</blockquote><figcaption>Judithann B.<span>Facebook review</span></figcaption></figure></li>
+    <li><figure><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"The customer service was excellent. Very responsive, professional and kind."</blockquote><figcaption>Judi O.<span>Facebook review</span></figcaption></figure></li>
+    <li><figure><div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>"We recently used this locksmith to change the locks at our home. Mel was very professional and knowledgeable. We highly recommend this locksmith!"</blockquote><figcaption>Paige S.<span>Facebook review</span></figcaption></figure></li>
+  </ul>
+</div></section>
+<script>{const s=document.querySelector('#testimonials');const t=s.querySelector('.track');s.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>{const c=t.querySelector('li');t.scrollBy({left:(c.offsetWidth+18)*+b.dataset.dir})}))}</script>
 
 <style>
 .area{background:var(--soft)}
