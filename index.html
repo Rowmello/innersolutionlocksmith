@@ -224,7 +224,7 @@ a{color:inherit}
 </style>
 <section class="band say" id="testimonials"><div class="wrap">
   <div class="head">
-    <div><h2>What our customers say</h2><p>Real reviews from neighbors we've helped. Swipe or use the arrows to read more.</p></div>
+    <div><h2>What our customers say</h2><p>Real reviews from neighbors we've helped. Swipe or use the arrows to read more.</p><p><a href="#reviews">Leave a review</a></p></div>
     <div class="arrows"><button type="button" data-dir="-1" aria-label="Previous review">&lsaquo;</button><button type="button" data-dir="1" aria-label="Next review">&rsaquo;</button></div>
   </div>
   <ul class="track" tabindex="0" aria-label="Customer reviews, scroll sideways">
@@ -345,18 +345,94 @@ a{color:inherit}
 
 <style>
 .rev{background:var(--soft)}
-.rev .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.rev .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:start}
 .rev p{margin:6px 0 0;color:var(--mute);max-width:36em}
-.rbtns{display:flex;flex-wrap:wrap;gap:12px}
+.rev h3{font-size:21px;line-height:1.25}
+.rbtns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
 .rbtns a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--blue);color:var(--blue)}
+.rbtns a.g{background:#fff;border-color:#747775;color:#1f1f1f}
 .rbtns a.y{background:#d32323;border-color:#d32323;color:#fff}
-.rbtns a.f{background:#1877f2;border-color:#1877f2;color:#fff}
+.rbtns a.f{background:#0f66d6;border-color:#0f66d6;color:#fff}
 .rbtns a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.rform{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:18px}
+.rform label,.rform legend{font-weight:600}
+.rform small{font-weight:400;color:var(--mute);font-size:14px}
+.rform input[type=text],.rform textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:11px 14px;border:1px solid light-dark(#7d8ca3,#6b7f9e);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px/1.5 Poppins,system-ui,sans-serif}
+.rform textarea{min-height:130px;resize:vertical}
+.rform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rform fieldset{border:0;margin:0;padding:0}
+.rform legend{padding:0}
+.pick{display:flex;margin-left:-6px}
+.pick label{position:relative;width:48px;height:48px;display:grid;place-items:center;font-size:34px;line-height:1;color:light-dark(#8593a8,#62769a);cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick label:has(input:checked),.pick label:has(~label input:checked){color:light-dark(#d99a00,#f2c14e)}
+.pick label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:-3px;border-radius:10px}
+.rform .ok{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5}
+.rform .ok input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+.rform input[type=text]:focus-visible,.rform textarea:focus-visible,.rform button:focus-visible,.rform .ok input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.rform button{font:600 16px/1.2 Poppins,system-ui,sans-serif;cursor:pointer}
+.rform .send{display:flex;flex-wrap:wrap;gap:12px}
+.rform .btn{flex:1 1 190px;background:var(--blue);color:#fff}
+.rform .btn.alt{background:transparent;border-color:var(--blue);color:var(--ink)}
+.rdone{border-top:1px solid var(--line);padding-top:16px}
+.rdone p{margin:0 0 10px;color:var(--ink)}
+.rdone button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:15px}
+@media(max-width:860px){.rev .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.rform .two{grid-template-columns:1fr}}
 </style>
+<!-- REVIEW LINKS: only add a button once its link works.
+     Google (once the profile is live): <a class="g" href="GOOGLE_REVIEW_LINK">Review us on Google</a>
+     Yelp (once there is a business page): <a class="y" href="YELP_PAGE_LINK">Find us on Yelp</a>
+     Keep the Yelp wording as "Find us": Yelp doesn't allow businesses to ask for reviews.
+     Reviews sent with the form arrive by text or email. To show one, add it to the "testimonials" list above as:
+     <li><figure><div class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</div><blockquote>"Their words"</blockquote><figcaption>First L.<span>Left on our website</span></figcaption></figure></li> -->
 <section class="band rev" id="reviews"><div class="wrap">
-  <div><h2>Happy with our work?</h2><p>Reviews help a small local business grow. If we helped you, we'd be grateful if you shared your experience.</p></div>
-  <div class="rbtns"><a class="y" href="https://www.yelp.com/search?find_desc=Inner+Solution+Locksmith&amp;find_loc=Springfield%2C+MA">See us on Yelp</a><a class="f" href="https://www.facebook.com/innersolutionlocksmith/reviews">Review us on Facebook</a><!-- ADD after Google profile is live: <a href="GOOGLE_REVIEW_LINK">Review us on Google</a> --></div>
+  <div>
+    <h2>Leave a review</h2>
+    <p>Have we worked on your locks? Tell your neighbors how it went, good or bad. It helps them choose, and it helps us get better.</p>
+    <div class="rbtns"><a class="f" href="https://www.facebook.com/innersolutionlocksmith/reviews">Review us on Facebook</a></div>
+    <p style="margin-top:22px">No Facebook account? Write your review here instead. We check that each one is from a real customer, then add it to this page.</p>
+  </div>
+  <form class="rform" id="rform">
+    <h3>Write a review here</h3>
+    <fieldset><legend>Your rating</legend><div class="pick">
+      <label><input type="radio" name="stars" value="1" required aria-label="1 star"><span aria-hidden="true">★</span></label>
+      <label><input type="radio" name="stars" value="2" aria-label="2 stars"><span aria-hidden="true">★</span></label>
+      <label><input type="radio" name="stars" value="3" aria-label="3 stars"><span aria-hidden="true">★</span></label>
+      <label><input type="radio" name="stars" value="4" aria-label="4 stars"><span aria-hidden="true">★</span></label>
+      <label><input type="radio" name="stars" value="5" aria-label="5 stars"><span aria-hidden="true">★</span></label>
+    </div></fieldset>
+    <label>Your review <small>Please leave out your address and door codes.</small><textarea name="review" required maxlength="1000"></textarea></label>
+    <div class="two">
+      <label>First name, last initial<input type="text" name="who" required maxlength="40" placeholder="Maria S." autocomplete="off"></label>
+      <label>Town<input type="text" name="town" required maxlength="40" autocomplete="address-level2"></label>
+    </div>
+    <label class="ok"><input type="checkbox" name="ok" required><span>You can show my review, first name, last initial and town on this website.</span></label>
+    <div class="send"><button class="btn" value="text">Send by text</button><button class="btn alt" value="email">Send by email</button></div>
+    <div class="rdone" role="status" hidden>
+      <p><b>One more step:</b> press send in your <span class="app"></span> app. We get your review once you do.</p>
+      <p>Nothing opened? Copy your review and send it to <span class="to"></span>.</p>
+      <button type="button" class="copy">Copy my review</button>
+    </div>
+  </form>
 </div></section>
+<script>{
+  const f=document.getElementById('rform'),done=f.querySelector('.rdone'),copy=f.querySelector('.copy');
+  const message=()=>{const d=new FormData(f);return 'Website review for Inner Solution Locksmith\nRating: '+d.get('stars')+' out of 5\nName: '+d.get('who').trim()+'\nTown: '+d.get('town').trim()+'\nReview: '+d.get('review').trim()+'\nOK to show on the website: yes'};
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const email=!!e.submitter&&e.submitter.value==='email',body=encodeURIComponent(message().replace(/\r?\n/g,email?'\r\n':'\n'));
+    done.querySelector('.app').textContent=email?'email':'messages';
+    done.querySelector('.to').textContent=email?'innersolutionlocksmith@gmail.com':'857-526-0748';
+    copy.textContent='Copy my review';
+    done.hidden=false;
+    location.href=email?'mailto:innersolutionlocksmith@gmail.com?subject='+encodeURIComponent('Website review')+'&body='+body:'sms:+18575260748?&body='+body;
+  });
+  copy.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(message());copy.textContent='Copied'}
+    catch{copy.textContent="Couldn't copy. Select your review above instead."}
+  });
+}</script>
 
 <style>
 .contact{background:var(--blue);color:#fff}
