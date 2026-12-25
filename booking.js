@@ -16,7 +16,7 @@ var DAYS_AHEAD=60;
 var MAX_PHOTOS=8;
 
 /* ---------- Services, questions and photos ---------- */
-var DOOR={k:'door',q:'What kind of door is it?',o:['Standard wood or steel','Glass, patio or sliding','French or double','Storm, screen or aluminum','Commercial','Not sure']};
+var DOOR={k:'door',q:'What kind of door is it?',o:['Standard wood or steel','Glass, patio or sliding','French or double','Storm, screen or aluminum','Not sure']};
 var HOLE={k:'hole',q:'Is there a deadbolt on that door now?',o:['Yes','No','Not sure']};
 var MODEL={k:'model',q:'Which lock would you like?',o:['Schlage Camelot keypad deadbolt','Kwikset SmartCode 913 deadbolt','Schlage keypad lever','Not sure, help me choose']};
 var LOCKS={k:'locks',q:'How many locks need new keys?',n:[1,30],d:1};
@@ -36,7 +36,7 @@ var SERVICES={
   security:{name:'Cameras and home security',sub:'Ring, SimpliSafe, cameras and sensors.',
     ask:[{k:'items',q:'What should we install?',m:['Video doorbell','Cameras','SimpliSafe system','Door or window sensors','Something else']},{k:'have',q:'Do you already have the equipment?',o:['Yes','No','Not sure']}],shots:['spot','door']},
   keycopy:{name:'Key made from a photo',sub:'Send a clear photo and we will tell you if we can make it.',
-    ask:[{k:'keyfor',q:'What does the key open?',o:['House or apartment','Business','Mailbox','Padlock','Something else']},{k:'copies',q:'How many keys?',n:[1,50],d:1}],shots:['key','keyback','lock'],
+    ask:[{k:'keyfor',q:'What does the key open?',o:['House or apartment','Mailbox','Padlock','Something else']},{k:'copies',q:'How many keys?',n:[1,50],d:1}],shots:['key','keyback','lock'],
     must:'This is my key, or I have the owner\'s permission to copy it. I can show ID if asked.'},
   lockbox:{name:'Key lockbox',sub:'Master Lock 5400D. Holds spare keys behind a code.',ask:[{k:'how',q:'How would you like to get it?',o:['Pick it up','Have it delivered','Add it to a service visit']}],shots:['spot']},
   bundle:{name:'Keypad + Re-Key Bundle',hide:true,ask:[MODEL,{k:'locks',q:'How many other locks should be re-keyed?',n:[1,30],d:4},DOOR,HOLE],shots:['door','lock','edge']},
