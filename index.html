@@ -44,8 +44,8 @@ a{color:inherit}
   var NEW_YEAR_THEME=Date.parse('2026-12-26T00:00:00-05:00'),  // Christmas ends 11:59 PM Dec 25
       YEAR_2027=Date.parse('2027-01-01T00:00:00-05:00'),       // $80 dispatch starts
       DEALS_END=Date.parse('2027-01-02T00:00:00-05:00');       // New Year's ends 11:59 PM Jan 1
-  var OLD={rekey:199,extralock:35,keypad:289,lever:319,lockbox:59,airbnb:329,wholehome:879,dispatch:75},
-      NEW={rekey:219,extralock:40,keypad:309,lever:339,lockbox:65,airbnb:359,wholehome:929,dispatch:80};
+  var OLD={rekey:199,extralock:35,keypad:289,lever:319,lockbox:59,airbnb:329,wholehome:879,lockout:100,emergency:25,dispatch:75},
+      NEW={rekey:219,extralock:40,keypad:309,lever:339,lockbox:65,airbnb:359,wholehome:929,lockout:100,emergency:25,dispatch:80};
   var PRICES={christmas:OLD,newyear:Object.assign({},NEW,{dispatch:75}),newyearsday:NEW,2027:NEW};
   var q=(location.search.match(/[?&]preview=(christmas|newyear|2027)\b/)||[])[1],shown;
   function phase(){
@@ -58,7 +58,7 @@ a{color:inherit}
     if(season)h.dataset.season=season;else delete h.dataset.season;
     if(document.readyState==='loading'||shown===ph)return;
     shown=ph;
-    var v=Object.assign({total:c.rekey+c.dispatch,airbnbsave:c.keypad+c.lockbox-c.airbnb},c);
+    var v=Object.assign({total:c.rekey+c.dispatch,lockday:c.lockout+c.dispatch,locknight:c.lockout+c.dispatch+c.emergency,airbnbsave:c.keypad+c.lockbox-c.airbnb},c);
     document.querySelectorAll('[data-p]').forEach(function(e){e.textContent='$'+v[e.dataset.p]});
     // The "goes to $80" note is only true until January 1
     document.querySelectorAll('[data-show=newyear]').forEach(function(e){e.hidden=ph!=='newyear'});
@@ -195,7 +195,7 @@ a{color:inherit}
   <h2>What we take care of</h2>
   <p class="intro">Homes and businesses, day or night. Tell us what you need and we'll come to you.</p>
   <div class="grid">
-    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/></svg></div><h3>Lockouts</h3><p>Locked out of your house, apartment or business? We get you back in quickly and carefully, 24/7.</p></div>
+    <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/></svg></div><h3>Lockouts</h3><p>Locked out of your house, apartment or business? We get you back in quickly and carefully, 24/7. Home lockouts are <span data-p="lockout">$100</span> plus the <span data-p="dispatch">$80</span> dispatch.</p></div>
     <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></div><h3>Re-keying</h3><p>Just moved in, lost a key or changed staff? Re-key your existing locks so old keys stop working. Up to 4 locks for <span data-p="rekey">$219</span> plus the <span data-p="dispatch">$80</span> dispatch.</p></div>
     <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 7l3-3 3 3-3 3M17 4v0M4 20l9-9"/></svg></div><h3>Lock repair</h3><p>Sticking, loose or broken locks fixed or replaced so your doors close and lock the way they should.</p></div>
     <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1.5" fill="#fff"/></svg></div><h3>Door hardware installs</h3><p>Door knobs, deadbolts, levers and keypad locks installed for homes and commercial spaces.</p></div>
@@ -262,6 +262,7 @@ a{color:inherit}
   <p class="intro">No surprises. We confirm your total price before we head out.</p>
   <div class="price">
     <div class="pbox"><div class="big"><span data-p="dispatch">$80</span></div><b>Dispatch fee</b><p>Covers travel to you anywhere within 15 miles. Locations farther than 15 miles have an added travel fee, quoted up front.<span data-show="newyear" hidden> Goes to $80 for visits from January 1, 2027.</span></p></div>
+    <div class="pbox"><div class="big"><span data-p="lockout">$100</span></div><b>Home lockout</b><p>Plus <span data-p="dispatch">$80</span> dispatch, so <b data-p="lockday">$180</b> total within 15 miles. Nights (9 PM to 7 AM) and holidays add a <span data-p="emergency">$25</span> emergency fee, <b data-p="locknight">$205</b> total.</p></div>
     <div class="pbox"><div class="big"><span data-p="rekey">$219</span></div><b>Re-Key Package</b><p>Up to 4 locks re-keyed so old keys stop working, new keys included. Extra lock <span data-p="extralock">$40</span>, extra key $5. Plus <span data-p="dispatch">$80</span> dispatch, so <b data-p="total">$299</b> total within 15 miles. Perfect after moving in.</p></div>
     <div class="pbox"><div class="big">Free quotes</div><b>Send us a photo</b><p>Text a photo of your door and lock to 857-526-0748 and tell us your town. We'll give you an exact price before we're dispatched.</p></div>
   </div>
@@ -310,7 +311,7 @@ a{color:inherit}
 </style>
 <section class="band faq" id="faq"><div class="wrap">
   <h2>Frequently asked questions</h2>
-  <details open><summary>I'm locked out. Can you help?</summary><p>Yes! We handle home and business lockouts 24/7. Call or text 857-526-0748 right away with your address and we'll get to you as fast as possible.</p></details>
+  <details open><summary>I'm locked out. Can you help?</summary><p>Yes! We handle home and business lockouts 24/7. Call or text 857-526-0748 right away with your address and we'll get to you as fast as possible. A home lockout is <span data-p="lockout">$100</span> plus the <span data-p="dispatch">$80</span> dispatch within 15 miles, <b data-p="lockday">$180</b> total. From 9 PM to 7 AM and on holidays there's a <span data-p="emergency">$25</span> emergency fee, <b data-p="locknight">$205</b> total. Business lockouts are quoted before we head out.</p></details>
   <details><summary>How fast can you get here, and is there a fee?</summary><p>We're mobile, so we come straight to you, and we'll give you an estimated arrival time when you contact us. Our dispatch fee is <span data-p="dispatch">$80</span> within 15 miles; farther locations have an added travel fee. We confirm your total before we head out.</p></details>
   <details><summary>What areas do you serve?</summary><p>We're based in Springfield, MA and serve Longmeadow, East Longmeadow, Chicopee, West Springfield, Agawam, Holyoke, Ludlow, Wilbraham and Enfield, CT. All of these towns are inside our 15-mile zone, so the standard <span data-p="dispatch">$80</span> dispatch applies. Not on the list? Send us your town and we'll confirm we can come to you.</p></details>
   <details><summary>Will you damage my door?</summary><p>In most lockouts, no. We use professional non-destructive entry methods first. If drilling is ever needed, we'll explain why and give you the price before we do anything.</p></details>
