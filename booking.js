@@ -240,7 +240,7 @@ function checkQuestions(){
 /* ---------- Step 3: photos ---------- */
 function photos(){
   var ids=SERVICES[S.service].shots.concat('other');
-  frame('Show us what you have','<p>Photos help us give an exact price and bring the right parts. The camera shows an outline to line up with. They go only to Inner Solution Locksmith and are never posted.</p><div class="stack">'+ids.map(function(id){
+  frame('Show us what you have','<p>Photos help us give an exact price and bring the right parts. The camera shows an outline to line up with. We use them to quote and do your job.</p><div class="stack">'+ids.map(function(id){
     var x=SHOTS[id];
     return '<div class="shot"><div class="guide">'+outline(id)+'</div><div><b>'+x.name+'</b><p>'+x.tip+'</p><div class="two"><button type="button" data-act="camera" data-id="'+id+'" aria-label="Take photo: '+x.name+'">Take photo</button><button type="button" data-act="upload" data-id="'+id+'" aria-label="Upload: '+x.name+'">Upload</button></div></div><div class="thumbs">'+
       S.photos.map(function(p,i){return p.shot===id?'<div><img src="'+p.url+'" alt="Your photo: '+x.name+'"><button type="button" data-act="drop" data-i="'+i+'" aria-label="Remove this photo">&times;</button></div>':''}).join('')+'</div></div>'}).join('')+'</div>',
