@@ -42,7 +42,7 @@ var SERVICES={
   bundle:{name:'Keypad + Re-Key Bundle',hide:true,ask:[MODEL,{k:'locks',q:'How many other locks should be re-keyed?',n:[1,30],d:4},DOOR,HOLE],shots:['door','lock','edge']},
   other:{name:'Something else or a free quote',sub:'Tell us what you need and show us a photo.',ask:[],shots:['door','lock','hardware','key']}
 };
-var TOWNS=['Springfield','Longmeadow','East Longmeadow','Chicopee','West Springfield','Agawam','Holyoke','Ludlow','Wilbraham','Enfield, CT'];
+var TOWNS=['Springfield','Longmeadow','East Longmeadow','Chicopee','West Springfield','Agawam','Holyoke','Ludlow','Wilbraham'];
 var FAR='Somewhere else';
 
 /* Outlines are drawn in a 300 x 400 box and laid over the camera picture. */
