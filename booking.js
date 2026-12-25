@@ -9,7 +9,7 @@
 var PHONE='+18575260748', PHONE_TEXT='857-526-0748', EMAIL='innersolutionlocksmith@gmail.com';
 var ENDPOINT='';                 // Google web app address (ends in /exec). Empty = customer sends the request by text.
 var OPEN_WEEKDAYS=[5,6,0];       // days for booked jobs: 0 = Sunday ... 5 = Friday, 6 = Saturday
-var SLOT_STARTS=[9,11,13,15], SLOT_HOURS=2; // arrival windows, 24-hour clock, Eastern time (9 AM to 5 PM)
+var SLOT_STARTS=[9,11,13,15,17,19], SLOT_HOURS=2; // arrival windows, 24-hour clock, Eastern time (9 AM to 9 PM)
 var CLOSED_DATES=['2026-12-25']; // days nobody can pick
 var NOTICE_HOURS=3;              // earliest slot is this many hours from now
 var DAYS_AHEAD=60;
