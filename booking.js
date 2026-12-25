@@ -398,7 +398,7 @@ function checkContact(){
 function message(){
   var r=[['Name',S.name.trim()],['Phone',S.phone.trim()]].concat(rows());
   if(S.address.trim())r.push(['Address',S.address.trim()]);
-  return 'BOOKING REQUEST\n'+r.map(function(x){return x[0]+': '+x[1]}).join('\n');
+  return 'NEW BOOKING\n'+r.map(function(x){return x[0]+': '+x[1]}).join('\n');
 }
 function smsLink(body){return 'sms:'+PHONE+'?&amp;body='+encodeURIComponent(body)}
 function photoFiles(){return S.photos.map(function(p,i){return new File([p.blob],(i+1)+'-'+p.shot+'.jpg',{type:'image/jpeg'})})}
@@ -427,7 +427,7 @@ function handoff(){
   frame(n?'Two quick taps to send':'One tap to send',(S.failed?'<p>We could not send it from the website just now, so please send it from your phone.</p>':'')+
     '<div class="send"><h3>'+(n?'1. ':'')+'Send your booking</h3><p>Your message is written for you. Press send when it opens. Your request reaches us once you send it.</p><div class="stack"><a class="bk-go" href="'+smsLink(message())+'">Text my booking</a><button type="button" class="bk-alt" data-act="copy">Copy it instead</button></div></div>'+
     (n?'<div class="send"><h3>2. Send your photo'+(n>1?'s':'')+'</h3><p>'+(share?'Choose Messages, then pick <span style="white-space:nowrap">'+PHONE_TEXT+'</span> as the contact.':'Save '+(n>1?'them':'it')+', then add '+(n>1?'them':'it')+' to the same text or email.')+'</p><div class="stack"><button type="button" class="bk-go" data-act="'+(share?'share':'save')+'">'+(share?'Send ':'Save ')+n+' photo'+(n>1?'s':'')+'</button><button type="button" class="bk-alt" data-act="copynum">Copy '+PHONE_TEXT+'</button></div></div>':'')+
-    '<p>On a computer? <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent('Booking request')+'&amp;body='+encodeURIComponent(message())+'">Email your booking</a> or call '+PHONE_TEXT+'.</p><p>We will text you back to confirm your time and total price.</p>');
+    '<p>On a computer? <a href="mailto:'+EMAIL+'?subject='+encodeURIComponent('NEW BOOKING')+'&amp;body='+encodeURIComponent(message())+'">Email your booking</a> or call '+PHONE_TEXT+'.</p><p>We will text you back to confirm your time and total price.</p>');
 }
 function copy(text,b){
   var was=b.textContent;
