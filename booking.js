@@ -207,7 +207,7 @@ function pickService(){
 }
 function lockout(){
   var p=prices();
-  frame("Let's get you back in",'<p>For a home lockout, calling is fastest. We answer 24/7 and confirm your price and arrival time before we head out.</p><p>Within 15 miles it is <b>'+money(p.lockday)+'</b> in total, or <b>'+money(p.locknight)+'</b> from 9 PM to 7 AM and on holidays.</p><div class="stack"><a class="bk-go" href="tel:'+PHONE+'">Call '+PHONE_TEXT+'</a><a class="bk-alt" href="'+smsLink("Hi, I'm locked out of my home. My address is: ")+'">Text us instead</a><button type="button" class="bk-alt" data-act="back">I can wait, book a visit</button></div><h3>While you wait</h3><p>Have a photo ID with your address, a lease or a utility bill ready. We check that you live at or own the property before we open it.</p>');
+  frame("Let's get you back in",'<p>For a home lockout, calling is fastest. We answer 24/7 and confirm your price and arrival time before we head out.</p><p>Within 15 miles it is <b>'+money(p.lockday)+'</b> in total, or <b>'+money(p.locknight)+'</b> from 9 PM to 7 AM and on holidays.</p><div class="stack"><a class="bk-go" href="tel:'+PHONE+'">Call '+PHONE_TEXT+'</a><a class="bk-alt" href="'+smsLink("Hi, I'm locked out of my home. My address is: ")+'">Text us instead</a><button type="button" class="bk-alt" data-act="back">I can wait, book a visit</button></div><h3>While you wait</h3><p>Have a photo ID with your address, a lease or a utility bill ready to show us in person. For your safety, we check that you live there or own it before opening any door.</p>');
 }
 
 /* ---------- Step 2: questions ---------- */
