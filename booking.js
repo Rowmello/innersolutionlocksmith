@@ -385,7 +385,7 @@ function contact(){
     '<label class="fld">Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" value="'+esc(S.phone)+'"></label>'+
     '<label class="fld">Street address <small>(optional, you can share it later)</small><input name="address" autocomplete="street-address" maxlength="160" value="'+esc(S.address)+'"></label>'+
     '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
-    '<h3>Check your request</h3>'+table(rows())+'<p>We confirm your total price and time before we head out.</p>',nextBar(ENDPOINT?'Send booking request':'Continue to send'));
+    '<h3>Check your request</h3>'+table(rows())+'<p>We confirm your total price and time before we head out. <a href="privacy.html" target="_blank">How we handle your information</a></p>',nextBar(ENDPOINT?'Send booking request':'Continue to send'));
 }
 function checkContact(){
   if(!S.name.trim())return fail('Please enter your name.');
