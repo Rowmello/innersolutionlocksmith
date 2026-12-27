@@ -120,7 +120,7 @@ a{color:inherit}
     <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 1 24 11 13 21 2 11z" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="13" cy="9.5" r="2.4" fill="#fff"/><path d="M13 21v12M8 25h3M8 28h3" stroke="#fff" stroke-width="2.4"/></svg>
     Inner Solution Locksmith
   </a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#shop">Packages</a><a href="#faq">FAQ</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#shop">Packages</a><a href="#faq">FAQ</a><a href="#testimonials">Reviews</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="btn call" href="tel:+18575260748">Call or text 857-526-0748</a>
 </div></header>
 
@@ -205,6 +205,52 @@ a{color:inherit}
     <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Home security installs</h3><p>Ring doorbells, SimpliSafe systems, cameras and door/window sensors, installed and set up on your phone before we leave.</p><a class="go" data-book="security" href="sms:+18575260748?&amp;body=Hi%2C%20I%27d%20like%20to%20book%20a%20visit.%20I%27m%20in%20%28town%29%3A" aria-label="Book an install: Home security installs">Book an install</a></div>
   </div>
   <div class="soon"><b>Coming soon:</b> car keys and commercial services, including business lockouts. A storefront is on the way too. For now we're fully mobile, so we come to you.</div>
+</div></section>
+
+<style>
+.work{padding-top:0}
+.work .intro{margin-bottom:22px}
+.shots{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:var(--soft)}
+.shots figcaption{margin-top:10px;font-size:15px;line-height:1.4;color:var(--mute)}
+@media(max-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.shots li:first-child{grid-column:1/-1}.shots li:first-child img{aspect-ratio:4/5}}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <h2>See our work</h2>
+  <p class="intro">Real photos from our own jobs.</p>
+  <ul class="shots">
+    <li><figure><img src="photos/brass-deadbolt-handleset.jpg" width="900" height="1200" loading="lazy" alt="Polished brass Schlage deadbolt and handleset on a wood front door"><figcaption>Brass deadbolt and handleset on a front door</figcaption></figure></li>
+    <li><figure><img src="photos/deadbolt-door-edge.jpg" width="900" height="1200" loading="lazy" alt="Close-up of a brass Schlage deadbolt plate set into the edge of a door"><figcaption>Deadbolt plate set into the door edge</figcaption></figure></li>
+    <li><figure><img src="photos/black-knob.jpg" width="900" height="1200" loading="lazy" alt="Black door knob and latch on a white interior door"><figcaption>Black knob and latch on an interior door</figcaption></figure></li>
+  </ul>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.me{display:block;width:100%;height:auto;border-radius:16px}
+.about p{color:var(--mute);margin:0 0 14px;font-size:17px}
+.creds{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.creds li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px}
+.creds b{display:block}
+.creds span{color:var(--mute);font-size:15px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--brass);margin-top:7px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <img class="me" src="photos/romello-at-bench.jpg" width="600" height="789" loading="lazy" alt="Romello, owner of Inner Solution Locksmith, working at a locksmith's bench">
+  <div>
+    <h2>Hi, I'm Romello</h2>
+    <p>I own Inner Solution Locksmith, a local mobile locksmith business I started in 2018. I trained at North Bennet Street School in Boston, one of the oldest trade schools in the country, and I bring that same craftsmanship to every job.</p>
+    <p>My goal is simple: show up, explain the options honestly, and leave your door working better than I found it.</p>
+  <ul class="creds">
+    <li><i class="dot"></i><div><b>Certified locksmith</b><span>Graduate of North Bennet Street School's locksmithing program</span></div></li>
+    <li><i class="dot"></i><div><b>MLA member</b><span>Member of the Massachusetts Locksmith Association</span></div></li>
+    <li><i class="dot"></i><div><b>24/7 emergency home lockouts</b><span>Locked out? Call or text anytime. Installs and re-keys are booked for Fridays, Saturdays and Sundays, 9 AM to 9 PM</span></div></li>
+    <li><i class="dot"></i><div><b>Your safety comes first</b><span>We check that you live there or own it before opening any door</span></div></li>
+    <li><i class="dot"></i><div><b>All forms of payment accepted</b><span>Pay however works best for you</span></div></li>
+  </ul>
+  </div>
 </div></section>
 
 <style>
@@ -321,31 +367,6 @@ a{color:inherit}
   <details><summary>Should I re-key after moving?</summary><p>Yes. Previous owners, tenants or contractors may still have keys. Re-keying makes old keys stop working, and it costs less than replacing your locks.</p></details>
   <details><summary>Do you check ID before opening a door?</summary><p>Yes. For your safety, we verify that you live at or own the property before unlocking any home. A photo ID with the address, a lease or a utility bill works.</p></details>
   <details><summary>What forms of payment do you accept?</summary><p>We accept all forms of payment.</p></details>
-</div></section>
-
-<style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.about p{color:var(--mute);margin:0 0 14px;font-size:17px}
-.creds{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.creds li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px}
-.creds b{display:block}
-.creds span{color:var(--mute);font-size:15px}
-.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--brass);margin-top:7px}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band about" id="about"><div class="wrap">
-  <div>
-    <h2>Trained the right way</h2>
-    <p>Inner Solution Locksmith is a local, owner-operated mobile locksmith. We learned the trade at North Bennet Street School in Boston, one of the oldest trade schools in the country, and we bring that same craftsmanship to every job.</p>
-    <p>Our goal is simple: show up, explain the options honestly, and leave your door working better than we found it.</p>
-  </div>
-  <ul class="creds">
-    <li><i class="dot"></i><div><b>Certified locksmith</b><span>Graduate of North Bennet Street School's locksmithing program</span></div></li>
-    <li><i class="dot"></i><div><b>MLA member</b><span>Member of the Massachusetts Locksmith Association</span></div></li>
-    <li><i class="dot"></i><div><b>24/7 emergency home lockouts</b><span>Locked out? Call or text anytime. Installs and re-keys are booked for Fridays, Saturdays and Sundays, 9 AM to 9 PM</span></div></li>
-    <li><i class="dot"></i><div><b>Your safety comes first</b><span>We check that you live there or own it before opening any door</span></div></li>
-    <li><i class="dot"></i><div><b>All forms of payment accepted</b><span>Pay however works best for you</span></div></li>
-  </ul>
 </div></section>
 
 <style>
