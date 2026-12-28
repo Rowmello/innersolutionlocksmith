@@ -1,13 +1,13 @@
 /* $25 OFF EMAIL BOX
    Slides in once for first-time visitors. It never covers the Call buttons, and it isn't a pop-over that blocks the page,
    so someone who is locked out can ignore it and call.
-   It stays off for customers until FORM_URL is filled in. Check it early with ?preview=offer (nothing is saved).
+   See it again any time with ?preview=offer. Sign-ups there are real once FORM_URL is filled in.
    If this changes what we collect or where it goes, update "Our email list" in privacy.html too. */
 (function(){
 'use strict';
 
 /* ---------- Settings you may want to change ---------- */
-var FORM_URL='';      // Brevo sign-up form address (starts with https:// and has sibforms.com/serve/ in it)
+var FORM_URL='https://77977cb9.sibforms.com/serve/MUIFANBQf8Pf7eQdDv80sxkPr5vEThSTkON1_TGfatmIHgmkcbXX2wWPMbujKYhdukp2GvWCPqv8nY8OgViIT6YkvAdzS2xmXhZvtNGhkd-eXO-XUZHk95_o2yFbM1OtEVj_uJWUmyPAYHY67GD64EpFzLIDBszVSFLA_U8vshi56kaN0hAP4Xa-lboiZBPWp993NRCeLbEcLKftzA=='; // Brevo sign-up form address. Empty = box is off for customers
 var AMOUNT='$25';
 var GOOD_FOR='Good on re-keys, keypad installs, and our Airbnb and Whole Home packages.';
 var TERMS='New customers only, one per household. Not for lockouts or small jobs. Can\'t be combined with other deals.';
