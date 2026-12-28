@@ -46,7 +46,8 @@ function show(){
     '<div class="row"><input id="offer-email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="go">Get '+AMOUNT+' off</button></div>'+
     '<input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
     '<p class="err" role="alert"></p>'+
-    '<small>'+TERMS+' By signing up, you agree to get occasional emails from us. Unsubscribe any time. <a href="privacy.html#emails">Privacy</a></small></form></div>';
+    '<p><b>No coupon to wait for.</b> We save your '+AMOUNT+' off under your email. Just give us that email when you book.</p>'+
+    '<small>'+TERMS+' By signing up, you agree that we may email you about our services and deals now and then. Unsubscribe any time. <a href="privacy.html#emails">Privacy</a></small></form></div>';
   document.body.appendChild(box);
   document.addEventListener('keydown',onKey);
   box.querySelector('.x').addEventListener('click',close);
@@ -56,12 +57,15 @@ function show(){
     e.preventDefault();
     if(form.querySelector('.trap').value)return; // only robots fill this in
     btn.disabled=true;btn.textContent='Saving...';err.textContent='';
-    save(form.querySelector('[type=email]').value.trim()).then(function(){
+    var email=form.querySelector('[type=email]').value.trim();
+    save(email).then(function(){
       remember();
-      box.querySelector('.in').innerHTML='<h2 tabindex="-1">You\'re in. <span>'+AMOUNT+' off</span> is yours.</h2>'+
-        '<p>When you book, tell us the email you signed up with and we\'ll take '+AMOUNT+' off.</p>'+
+      box.querySelector('.in').innerHTML='<h2 tabindex="-1">You\'re all set. <span>'+AMOUNT+' off</span> is saved.</h2>'+
+        '<p><b>We won\'t send a coupon by email or text.</b> Your '+AMOUNT+' off is saved under:</p><p class="saved"></p>'+
+        '<p>Give us this email when you book or call, and we\'ll take '+AMOUNT+' off your price.</p>'+
         '<p><small>'+GOOD_FOR+' '+TERMS+'</small></p>'+
         (FORM_URL?'':'<p><b>Preview only. This email was not saved.</b></p>');
+      box.querySelector('.saved').textContent=email;
       box.querySelector('h2').focus();
     }).catch(function(){
       btn.disabled=false;btn.textContent='Get '+AMOUNT+' off';
