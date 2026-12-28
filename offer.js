@@ -30,7 +30,8 @@ function save(email){
   d.append('EMAIL',email);d.append('email_address_check','');d.append('locale','en');
   return fetch(FORM_URL+(FORM_URL.indexOf('?')<0?'?':'&')+'isAjax=1',{method:'POST',body:d})
     .then(function(r){return r.json()})
-    .then(function(j){if(!j.success)throw new Error('not saved')});
+    // When Brevo takes someone for a robot it drops the address but still says success, only without a message.
+    .then(function(j){if(!j.success||!j.message)throw new Error('not saved')});
 }
 
 function show(){
