@@ -1,0 +1,73 @@
+/* $25 OFF EMAIL BOX
+   Slides in once for first-time visitors. It never covers the Call buttons, and it isn't a pop-over that blocks the page,
+   so someone who is locked out can ignore it and call.
+   It stays off for customers until FORM_URL is filled in. Check it early with ?preview=offer (nothing is saved).
+   If this changes what we collect or where it goes, update "Our email list" in privacy.html too. */
+(function(){
+'use strict';
+
+/* ---------- Settings you may want to change ---------- */
+var FORM_URL='';      // Brevo sign-up form address (starts with https:// and has sibforms.com/serve/ in it)
+var AMOUNT='$25';
+var GOOD_FOR='Good on re-keys, keypad installs, and our Airbnb and Whole Home packages.';
+var TERMS='New customers only, one per household. Not for lockouts or small jobs. Can\'t be combined with other deals.';
+var WAIT_SECONDS=4;   // how long after the page opens
+
+var preview=/[?&]preview=offer\b/.test(location.search), KEY='offer-seen', box;
+if(!FORM_URL&&!preview)return;
+
+// Some private browsing modes block storage. Then the box may simply show again next time.
+function seen(){try{return !!localStorage.getItem(KEY)}catch(e){return false}}
+function remember(){if(!preview)try{localStorage.setItem(KEY,'1')}catch(e){}}
+
+function close(){remember();box.remove();document.removeEventListener('keydown',onKey)}
+function onKey(e){if(e.key==='Escape'&&!document.querySelector('dialog[open]'))close()}
+
+// Resolves only when the email list says it saved the address.
+function save(email){
+  if(!FORM_URL)return Promise.resolve();
+  var d=new FormData();
+  d.append('EMAIL',email);d.append('email_address_check','');d.append('locale','en');
+  return fetch(FORM_URL+(FORM_URL.indexOf('?')<0?'?':'&')+'isAjax=1',{method:'POST',body:d})
+    .then(function(r){return r.json()})
+    .then(function(j){if(!j.success)throw new Error('not saved')});
+}
+
+function show(){
+  if(document.querySelector('dialog[open]')){setTimeout(show,5000);return} // booking window is open, so wait
+  box=document.createElement('section');
+  box.id='offer';
+  box.setAttribute('aria-label',AMOUNT+' off your first service');
+  box.innerHTML='<button type="button" class="x" aria-label="Close">×</button>'+
+    '<div class="in"><h2>Get <span>'+AMOUNT+' off</span> your first service</h2>'+
+    '<p>'+GOOD_FOR+'</p>'+
+    '<form><label for="offer-email">Your email</label>'+
+    '<div class="row"><input id="offer-email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com"><button class="go">Get '+AMOUNT+' off</button></div>'+
+    '<input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+    '<p class="err" role="alert"></p>'+
+    '<small>'+TERMS+' By signing up, you agree to get occasional emails from us. Unsubscribe any time. <a href="privacy.html#emails">Privacy</a></small></form></div>';
+  document.body.appendChild(box);
+  document.addEventListener('keydown',onKey);
+  box.querySelector('.x').addEventListener('click',close);
+
+  var form=box.querySelector('form'),btn=form.querySelector('.go'),err=form.querySelector('.err');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(form.querySelector('.trap').value)return; // only robots fill this in
+    btn.disabled=true;btn.textContent='Saving...';err.textContent='';
+    save(form.querySelector('[type=email]').value.trim()).then(function(){
+      remember();
+      box.querySelector('.in').innerHTML='<h2 tabindex="-1">You\'re in. <span>'+AMOUNT+' off</span> is yours.</h2>'+
+        '<p>When you book, tell us the email you signed up with and we\'ll take '+AMOUNT+' off.</p>'+
+        '<p><small>'+GOOD_FOR+' '+TERMS+'</small></p>'+
+        (FORM_URL?'':'<p><b>Preview only. This email was not saved.</b></p>');
+      box.querySelector('h2').focus();
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='Get '+AMOUNT+' off';
+      err.textContent="That didn't go through. Please try again, or text us at 857-526-0748 to get your "+AMOUNT+' off.';
+    });
+  });
+}
+
+if(preview||!seen())setTimeout(show,WAIT_SECONDS*1000);
+})();
