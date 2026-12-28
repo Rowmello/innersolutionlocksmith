@@ -11,6 +11,7 @@
 #offer .go{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 15px Poppins,sans-serif;cursor:pointer}
 #offer .go[disabled]{opacity:.6}
 #offer .trap{display:none}
+#offer .saved{padding:10px 14px;border-radius:12px;background:var(--soft);font-weight:700;overflow-wrap:anywhere}
 #offer .err{color:light-dark(#b3202c,#ff9aa2);font-weight:600}
 #offer .err:empty{display:none}
 #offer small{display:block;font-size:12.5px;line-height:1.45;color:var(--mute)}
